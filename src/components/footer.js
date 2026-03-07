@@ -142,7 +142,7 @@ function Footer() {
               Empowering communities through providing for basic nessecities and educational support.
             </p>
             <p style={{ color: "#d4af37", fontSize: "0.95rem", fontWeight: "500" }}>
-              Founded in 2018
+              Founded in 2026, Rihlah Initiative Foundation is dedicated to transforming lives through compassion and faith. We provide essential support to vulnerable communities, focusing on education, healthcare, and sustainable development. Our mission is to create lasting change by empowering individuals and fostering hope for a brighter future.
             </p>
           </div>
 
