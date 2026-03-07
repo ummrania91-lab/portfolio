@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import organizations from "../data/organizations";
 
 function DonatePage() {
-  const [selectedOrg, setSelectedOrg] = useState<string>("");
-  const [amount, setAmount] = useState<number>(25);
+  const [selectedOrg, setSelectedOrg] = useState("");
+  const [amount, setAmount] = useState(25);
   const [donorInfo, setDonorInfo] = useState({
     fullName: "",
     email: "",
@@ -12,7 +12,7 @@ function DonatePage() {
 
   const activeOrgs = Object.values(organizations).filter((org) => org.isActive);
 
-  const handleDonorInfoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleDonorInfoChange = (e) => {
     const { name, value } = e.target;
     setDonorInfo((prev) => ({
       ...prev,
@@ -20,7 +20,7 @@ function DonatePage() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!selectedOrg) {
       alert("Please select an organization");
@@ -31,7 +31,11 @@ function DonatePage() {
       amount,
       donor: donorInfo,
     });
-    alert(`Thank you for your donation of $${amount} to ${organizations[selectedOrg as keyof typeof organizations]?.name}!`);
+    alert(
+      `Thank you for your donation of $${amount} to ${
+        organizations[selectedOrg]?.name
+      }!`
+    );
     setSelectedOrg("");
     setAmount(25);
     setDonorInfo({ fullName: "", email: "", phone: "" });
@@ -98,7 +102,7 @@ function DonatePage() {
             </div>
 
             {/* Organization Details */}
-            {selectedOrg && organizations[selectedOrg as keyof typeof organizations] && (
+            {selectedOrg && organizations[selectedOrg] && (
               <div
                 style={{
                   backgroundColor: "#f5f5dc",
@@ -109,10 +113,10 @@ function DonatePage() {
                 }}
               >
                 <h3 style={{ color: "#2d5016", marginBottom: "10px" }}>
-                  {organizations[selectedOrg as keyof typeof organizations]?.name}
+                  {organizations[selectedOrg].name}
                 </h3>
                 <p style={{ color: "#4a7c3d", marginBottom: "10px" }}>
-                  {organizations[selectedOrg as keyof typeof organizations]?.mission}
+                  {organizations[selectedOrg].mission}
                 </p>
               </div>
             )}
@@ -149,7 +153,7 @@ function DonatePage() {
                       padding: "10px",
                       backgroundColor: amount === preset ? "#6fa876" : "#e8dcc8",
                       color: amount === preset ? "#f5f5dc" : "#2d5016",
-                      border: `2px solid ${amount === preset ? "#6fa876" : "#6fa876"}`,
+                      border: "2px solid #6fa876",
                       borderRadius: "5px",
                       fontSize: "1rem",
                       fontWeight: "bold",
@@ -157,17 +161,15 @@ function DonatePage() {
                       transition: "all 0.3s",
                     }}
                     onMouseEnter={(e) => {
-                      const element = e.currentTarget as HTMLButtonElement;
                       if (amount !== preset) {
-                        element.style.backgroundColor = "#6fa876";
-                        element.style.color = "#f5f5dc";
+                        e.currentTarget.style.backgroundColor = "#6fa876";
+                        e.currentTarget.style.color = "#f5f5dc";
                       }
                     }}
                     onMouseLeave={(e) => {
-                      const element = e.currentTarget as HTMLButtonElement;
                       if (amount !== preset) {
-                        element.style.backgroundColor = "#e8dcc8";
-                        element.style.color = "#2d5016";
+                        e.currentTarget.style.backgroundColor = "#e8dcc8";
+                        e.currentTarget.style.color = "#2d5016";
                       }
                     }}
                   >
@@ -196,99 +198,55 @@ function DonatePage() {
             </div>
 
             {/* Donor Information */}
-            <fieldset style={{ border: "2px solid #6fa876", borderRadius: "8px", padding: "20px", marginBottom: "40px" }}>
-              <legend style={{ color: "#2d5016", fontWeight: "bold", fontSize: "1.1rem" }}>
+            <fieldset
+              style={{
+                border: "2px solid #6fa876",
+                borderRadius: "8px",
+                padding: "20px",
+                marginBottom: "40px",
+              }}
+            >
+              <legend
+                style={{
+                  color: "#2d5016",
+                  fontWeight: "bold",
+                  fontSize: "1.1rem",
+                }}
+              >
                 Donor Information
               </legend>
 
-              <div style={{ marginBottom: "20px" }}>
-                <label
-                  style={{
-                    display: "block",
-                    fontSize: "1rem",
-                    color: "#2d5016",
-                    fontWeight: "500",
-                    marginBottom: "8px",
-                  }}
-                >
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  name="fullName"
-                  value={donorInfo.fullName}
-                  onChange={handleDonorInfoChange}
-                  required
-                  style={{
-                    width: "100%",
-                    padding: "12px",
-                    border: "2px solid #6fa876",
-                    borderRadius: "5px",
-                    fontSize: "1rem",
-                    backgroundColor: "#ffffff",
-                    color: "#2d5016",
-                  }}
-                />
-              </div>
-
-              <div style={{ marginBottom: "20px" }}>
-                <label
-                  style={{
-                    display: "block",
-                    fontSize: "1rem",
-                    color: "#2d5016",
-                    fontWeight: "500",
-                    marginBottom: "8px",
-                  }}
-                >
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={donorInfo.email}
-                  onChange={handleDonorInfoChange}
-                  required
-                  style={{
-                    width: "100%",
-                    padding: "12px",
-                    border: "2px solid #6fa876",
-                    borderRadius: "5px",
-                    fontSize: "1rem",
-                    backgroundColor: "#ffffff",
-                    color: "#2d5016",
-                  }}
-                />
-              </div>
-
-              <div>
-                <label
-                  style={{
-                    display: "block",
-                    fontSize: "1rem",
-                    color: "#2d5016",
-                    fontWeight: "500",
-                    marginBottom: "8px",
-                  }}
-                >
-                  Phone Number
-                </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={donorInfo.phone}
-                  onChange={handleDonorInfoChange}
-                  style={{
-                    width: "100%",
-                    padding: "12px",
-                    border: "2px solid #6fa876",
-                    borderRadius: "5px",
-                    fontSize: "1rem",
-                    backgroundColor: "#ffffff",
-                    color: "#2d5016",
-                  }}
-                />
-              </div>
+              {["fullName", "email", "phone"].map((field) => (
+                <div key={field} style={{ marginBottom: "20px" }}>
+                  <label
+                    style={{
+                      display: "block",
+                      fontSize: "1rem",
+                      color: "#2d5016",
+                      fontWeight: "500",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    {field === "phone" ? "Phone Number" : field === "fullName" ? "Full Name *" : "Email Address *"}
+                  </label>
+                  <input
+                    type={field === "email" ? "email" : "text"}
+                    name={field}
+                    value={donorInfo[field]}
+                    onChange={handleDonorInfoChange}
+                    required={field !== "phone"}
+                    style={{
+                      width: "100%",
+                      padding: "12px",
+                      border: "2px solid #6fa876",
+                      borderRadius: "5px",
+                      fontSize: "1rem",
+                      backgroundColor: "#ffffff",
+                      color: "#2d5016",
+                    }}
+                  />
+                </div>
+              ))}
             </fieldset>
 
             {/* Donation Summary */}
@@ -310,7 +268,7 @@ function DonatePage() {
                   ${amount.toFixed(2)}
                 </h2>
                 <p style={{ color: "#4a7c3d", fontSize: "0.95rem", marginTop: "10px" }}>
-                  to {organizations[selectedOrg as keyof typeof organizations]?.name}
+                  to {organizations[selectedOrg]?.name}
                 </p>
               </div>
             )}
@@ -330,14 +288,8 @@ function DonatePage() {
                 cursor: "pointer",
                 transition: "all 0.3s",
               }}
-              onMouseEnter={(e) => {
-                const element = e.currentTarget as HTMLButtonElement;
-                element.style.backgroundColor = "#8bc34a";
-              }}
-              onMouseLeave={(e) => {
-                const element = e.currentTarget as HTMLButtonElement;
-                element.style.backgroundColor = "#6fa876";
-              }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#8bc34a")}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6fa876")}
             >
               💝 Complete Donation
             </button>
@@ -348,15 +300,9 @@ function DonatePage() {
             <h3 style={{ color: "#2d5016", marginBottom: "20px" }}>
               Your donation is secure and tax-deductible
             </h3>
-            <p style={{ color: "#4a7c3d", marginBottom: "10px" }}>
-              ✓ 256-bit SSL encryption
-            </p>
-            <p style={{ color: "#4a7c3d", marginBottom: "10px" }}>
-              ✓ Certified charitable organization
-            </p>
-            <p style={{ color: "#4a7c3d" }}>
-              ✓ Transparent fund allocation
-            </p>
+            <p style={{ color: "#4a7c3d", marginBottom: "10px" }}>✓ 256-bit SSL encryption</p>
+            <p style={{ color: "#4a7c3d", marginBottom: "10px" }}>✓ Certified charitable organization</p>
+            <p style={{ color: "#4a7c3d" }}>✓ Transparent fund allocation</p>
           </div>
         </div>
       </section>
