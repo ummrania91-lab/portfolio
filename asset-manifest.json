@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/rihlahfoundation/static/css/main.7a08fbef.css",
-    "main.js": "/rihlahfoundation/static/js/main.2d198808.js",
+    "main.js": "/rihlahfoundation/static/js/main.e730e6a6.js",
     "index.html": "/rihlahfoundation/index.html",
     "main.7a08fbef.css.map": "/rihlahfoundation/static/css/main.7a08fbef.css.map",
-    "main.2d198808.js.map": "/rihlahfoundation/static/js/main.2d198808.js.map"
+    "main.e730e6a6.js.map": "/rihlahfoundation/static/js/main.e730e6a6.js.map"
   },
   "entrypoints": [
     "static/css/main.7a08fbef.css",
-    "static/js/main.2d198808.js"
+    "static/js/main.e730e6a6.js"
   ]
 }
