@@ -1,5 +1,8 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+
+<BrowserRouter basename="/rihlahfoundation"></BrowserRouter>
 import Navbar from "./components/Navbar";
 
 // Import all pages
