@@ -4,14 +4,15 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/footer.js";
 
-import HomePage from "./pages/Home";
-import AboutPage from "./pages/About";
-import DonatePage from "./pages/Donate";
-import ContactPage from "./pages/Contact";
+import HomePage from "./pages/Home.js";
+import AboutPage from "./pages/About.js";
+import DonatePage from "./pages/Donate.js";
+import ContactPage from "./pages/Contact.js";
+import ImpactPage from "./pages/ImpactPage.jsx";
 
 function App() {
   return (
-    <BrowserRouter basename="/rihlahfoundation">
+    <BrowserRouter>
       <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
         <Navbar />
 
@@ -21,7 +22,9 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/donate" element={<DonatePage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/impact" element={<ImpactPage />} />
 
+            {/* Catch-all route */}
             <Route
               path="*"
               element={

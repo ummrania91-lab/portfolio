@@ -1,26 +1,36 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import organizations from "../data/organizations";
 import "./Navbar.css";
+
+/*
+  Safe import: If organizations file does not exist,
+  app will still run using empty array.
+*/
+let organizations = [];
+
+try {
+  organizations = require("../data/organizations").default || [];
+} catch {
+  organizations = [];
+}
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isOrgDropdownOpen, setIsOrgDropdownOpen] = useState(false);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
-  const toggleOrgDropdown = () => {
+  const toggleOrgDropdown = () =>
     setIsOrgDropdownOpen(!isOrgDropdownOpen);
-  };
 
   const closeMenu = () => {
     setIsMenuOpen(false);
     setIsOrgDropdownOpen(false);
   };
 
-  const activeOrgs = Object.values(organizations).filter((org) => org.isActive);
+  const activeOrgs = Array.isArray(organizations)
+    ? organizations.filter((org) => org?.isActive)
+    : [];
 
   return (
     <nav className="navbar">
@@ -31,7 +41,7 @@ function Navbar() {
           Charity Hub
         </Link>
 
-        {/* Hamburger Menu Icon */}
+        {/* Hamburger Menu */}
         <div
           className={`hamburger ${isMenuOpen ? "active" : ""}`}
           onClick={toggleMenu}
@@ -49,7 +59,7 @@ function Navbar() {
             </Link>
           </li>
 
-          {/* Organizations Dropdown */}
+          {/* Dropdown */}
           <li className="nav-item dropdown">
             <button
               className="nav-link dropdown-toggle"
@@ -61,7 +71,7 @@ function Navbar() {
               </span>
             </button>
 
-            {isOrgDropdownOpen && (
+            {isOrgDropdownOpen && activeOrgs.length > 0 && (
               <ul className="dropdown-menu">
                 {activeOrgs.map((org) => (
                   <li key={org.id} className="dropdown-item">
@@ -96,9 +106,12 @@ function Navbar() {
             </Link>
           </li>
 
-          {/* Donate Button */}
           <li className="nav-item">
-            <Link to="/donate" className="nav-link donate-btn" onClick={closeMenu}>
+            <Link
+              to="/donate"
+              className="nav-link donate-btn"
+              onClick={closeMenu}
+            >
               💝 Donate Now
             </Link>
           </li>
